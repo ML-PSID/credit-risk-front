@@ -1,9 +1,31 @@
 import { LABELS } from '../data/creditRiskData'
+import { FILTER_DEFAULT } from '../utils/analytics'
 
-function ToggleGroup({ title, values, selected, onChange, labelMap }) {
+const FILTER_OPTIONS = {
+  sex: [1, 2],
+  education: [1, 2, 3, 4],
+  marriage: [1, 2, 3],
+}
+
+function arraysEqual(left, right) {
+  if (left.length !== right.length) return false
+  return left.every((value, index) => value === right[index])
+}
+
+function ToggleGroup({ title, filterKey, values, selected, onChange, onUpdate, labelMap }) {
   return (
     <div className="filter-group">
-      <p>{title}</p>
+      <div className="filter-heading">
+        <p>{title}</p>
+        <div className="filter-actions-inline">
+          <button type="button" onClick={() => onUpdate({ [filterKey]: [...values] })}>
+            Tout
+          </button>
+          <button type="button" onClick={() => onUpdate({ [filterKey]: [...FILTER_DEFAULT[filterKey]] })}>
+            Réinitialiser
+          </button>
+        </div>
+      </div>
       <div className="checkbox-grid">
         {values.map((value) => (
           <label key={value} className="checkbox-item">
@@ -21,10 +43,39 @@ function ToggleGroup({ title, values, selected, onChange, labelMap }) {
 }
 
 export default function FilterPanel({ filters, onUpdate, resultCount }) {
+  const isDefaultState =
+    filters.ageMin === FILTER_DEFAULT.ageMin &&
+    filters.ageMax === FILTER_DEFAULT.ageMax &&
+    filters.defaultState === FILTER_DEFAULT.defaultState &&
+    arraysEqual(filters.sex, FILTER_DEFAULT.sex) &&
+    arraysEqual(filters.education, FILTER_DEFAULT.education) &&
+    arraysEqual(filters.marriage, FILTER_DEFAULT.marriage)
+
   return (
     <aside className="filter-panel">
       <h2>Filtres globaux</h2>
       <p className="muted">{resultCount.toLocaleString('fr-FR')} clients affichés</p>
+
+      <div className="filter-toolbar">
+        <button type="button" onClick={() => onUpdate({ ...FILTER_DEFAULT })} disabled={isDefaultState}>
+          Réinitialiser
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            onUpdate({
+              ageMin: FILTER_DEFAULT.ageMin,
+              ageMax: FILTER_DEFAULT.ageMax,
+              sex: [...FILTER_OPTIONS.sex],
+              education: [...FILTER_OPTIONS.education],
+              marriage: [...FILTER_OPTIONS.marriage],
+              defaultState: 'all',
+            })
+          }
+        >
+          Tout sélectionner
+        </button>
+      </div>
 
       <div className="filter-group">
         <p>Tranche d'âge</p>
@@ -54,9 +105,11 @@ export default function FilterPanel({ filters, onUpdate, resultCount }) {
 
       <ToggleGroup
         title="Sexe"
-        values={[1, 2]}
+        filterKey="sex"
+        values={FILTER_OPTIONS.sex}
         selected={filters.sex}
         labelMap={LABELS.sex}
+        onUpdate={onUpdate}
         onChange={(value, checked) => {
           const next = checked ? [...filters.sex, value] : filters.sex.filter((v) => v !== value)
           onUpdate({ sex: next.length ? next : filters.sex })
@@ -65,9 +118,11 @@ export default function FilterPanel({ filters, onUpdate, resultCount }) {
 
       <ToggleGroup
         title="Éducation"
-        values={[1, 2, 3, 4]}
+        filterKey="education"
+        values={FILTER_OPTIONS.education}
         selected={filters.education}
         labelMap={LABELS.education}
+        onUpdate={onUpdate}
         onChange={(value, checked) => {
           const next = checked ? [...filters.education, value] : filters.education.filter((v) => v !== value)
           onUpdate({ education: next.length ? next : filters.education })
@@ -76,9 +131,11 @@ export default function FilterPanel({ filters, onUpdate, resultCount }) {
 
       <ToggleGroup
         title="Statut marital"
-        values={[1, 2, 3]}
+        filterKey="marriage"
+        values={FILTER_OPTIONS.marriage}
         selected={filters.marriage}
         labelMap={LABELS.marriage}
+        onUpdate={onUpdate}
         onChange={(value, checked) => {
           const next = checked ? [...filters.marriage, value] : filters.marriage.filter((v) => v !== value)
           onUpdate({ marriage: next.length ? next : filters.marriage })
