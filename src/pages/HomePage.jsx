@@ -54,7 +54,7 @@ export default function HomePage() {
             <li>Profils socio-démographiques et limite de crédit.</li>
             <li>Historique PAY_0 à PAY_6 et stabilité du comportement.</li>
             <li>Facturé vs payé: tension financière et capacité de remboursement.</li>
-            <li>Synthèse corrélationnelle des facteurs les plus associés au défaut.</li>
+            <li>Synthèse des variables les plus pertinentes pour la suite du projet.</li>
           </ol>
         </article>
 

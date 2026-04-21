@@ -191,6 +191,10 @@ a {
   gap: 1rem;
 }
 
+.dashboard-layout-clean {
+  grid-template-columns: minmax(0, 1fr) 230px;
+}
+
 .filter-panel,
 .story-nav {
   position: sticky;
@@ -321,6 +325,27 @@ a {
 
 .chart-box {
   min-height: 260px;
+  background: rgba(11, 18, 18, 0.72);
+  border: 1px solid rgba(236, 220, 199, 0.12);
+  border-radius: 12px 3px 12px 3px;
+  padding: 0.3rem;
+}
+
+.chart-box-image {
+  min-height: 0;
+}
+
+.board-image {
+  width: 100%;
+  border-radius: 12px 3px 12px 3px;
+  border: 1px solid rgba(236, 220, 199, 0.22);
+  display: block;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
 }
 
 .insight-box {
@@ -525,6 +550,10 @@ input[type='number'] {
   .persona-row,
   .kpi-grid,
   .dashboard-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-grid {
     grid-template-columns: 1fr;
   }
 

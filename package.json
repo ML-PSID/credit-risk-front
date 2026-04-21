@@ -7,14 +7,15 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "boards:refresh": "python3 ../credit-risk-ml/data/py-scripts/export_jupyter_boards.py --output-dir ./public/boards"
   },
   "dependencies": {
+    "plotly.js-dist-min": "^3.5.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "^7.14.1",
-    "recharts": "^3.8.1",
-    "xlsx": "^0.18.5"
+    "react-plotly.js": "^2.6.0",
+    "react-router-dom": "^7.14.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
