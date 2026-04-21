@@ -368,9 +368,49 @@ a {
   margin-top: 0.8rem;
 }
 
+.filter-heading,
+.filter-toolbar,
+.filter-actions-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
 .filter-group p {
   margin: 0 0 0.45rem;
   font-weight: 700;
+}
+
+.filter-heading p {
+  margin-bottom: 0;
+}
+
+.filter-toolbar {
+  margin-top: 0.8rem;
+}
+
+.filter-toolbar button,
+.filter-actions-inline button {
+  border: 1px solid rgba(236, 220, 199, 0.28);
+  background: rgba(11, 18, 18, 0.85);
+  color: var(--text-main);
+  border-radius: 9px 3px 9px 3px;
+  padding: 0.42rem 0.58rem;
+  cursor: pointer;
+}
+
+.filter-toolbar button {
+  flex: 1;
+}
+
+.filter-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.filter-actions-inline button {
+  font-size: 0.78rem;
 }
 
 .checkbox-grid {
@@ -522,6 +562,7 @@ input[type='number'] {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -546,6 +587,7 @@ input[type='number'] {
 }
 
 @media (max-width: 920px) {
+
   .content-grid,
   .persona-row,
   .kpi-grid,
